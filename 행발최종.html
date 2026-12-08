@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>행동특성 및 종합의견 문구 보조기 (중학교 나이스형)</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-subtle: #edf1f6;
+      --text: #151d28;
+      --text-muted: #4b5a6b;
+      --border: #d2dbe5;
+      --primary: #18496b;
+      --primary-hover: #10344d;
+      --primary-soft: #e6f0f8;
+      --high-bg: #18496b;
+      --mid-bg: #256d85;
+      --low-bg: #4f776d;
+      --accent: #0f766e;
+      --accent-soft: #e6f4f1;
+      --warn-bg: #fff8ea;
+      --warn-border: #efd093;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 4px 16px rgba(21, 29, 40, 0.06);
+      --font-base: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      font-size: var(--font-base);
+      line-height: 1.65;
+      color: var(--text);
+      background: var(--bg);
+    }
+
+    button,
+    select,
+    input,
+    textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    .app-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .header-inner {
+      max-width: 1480px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-sub {
+      margin: 4px 0 0;
+      font-size: 0.96rem;
+      color: var(--text-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn {
+      min-height: 48px;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+    }
+
+    .btn:hover {
+      background: var(--surface-subtle);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-accent {
+      background: var(--accent-soft);
+      border-color: #9ad4cd;
+      color: var(--accent);
+    }
+
+    .btn-sm {
+      min-height: 40px;
+      padding: 6px 12px;
+      font-size: 0.95rem;
+    }
+
+    .container {
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 22px 24px 44px;
+    }
+
+    .privacy-banner {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: #5b3c07;
+    }
+
+    .slot-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px 20px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .slot-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .slot-select {
+      min-height: 46px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-weight: 700;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 0.9fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 1120px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel-title {
+      margin: 0 0 6px;
+      font-size: 1.3rem;
+      font-weight: 800;
+    }
+
+    .panel-desc {
+      margin: 0 0 16px;
+      font-size: 0.96rem;
+      color: var(--text-muted);
+    }
+
+    .domain-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      min-height: 52px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .category-block {
+      margin-bottom: 20px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      background: #fcfdfe;
+    }
+
+    .category-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .category-title {
+      margin: 0;
+      font-size: 1.12rem;
+      font-weight: 800;
+    }
+
+    .trait-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(315px, 1fr));
+      gap: 10px;
+    }
+
+    .trait-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .trait-card.checked {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .trait-check-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      font-weight: 700;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .trait-check-label input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .level-btn-group {
+      display: inline-flex;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .lvl-btn {
+      min-width: 42px;
+      min-height: 40px;
+      padding: 4px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 0.98rem;
+      cursor: pointer;
+    }
+
+    .lvl-btn:hover {
+      background: var(--surface-subtle);
+    }
+
+    .lvl-btn.active-high {
+      background: var(--high-bg);
+      border-color: var(--high-bg);
+      color: #ffffff;
+    }
+
+    .lvl-btn.active-mid {
+      background: var(--mid-bg);
+      border-color: var(--mid-bg);
+      color: #ffffff;
+    }
+
+    .lvl-btn.active-low {
+      background: var(--low-bg);
+      border-color: var(--low-bg);
+      color: #ffffff;
+    }
+
+    .selected-sentences-box {
+      margin-top: 22px;
+      border-top: 2px solid var(--border);
+      padding-top: 18px;
+    }
+
+    .sentence-row {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      background: #fafbfd;
+    }
+
+    .sentence-row-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .sentence-meta {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .sentence-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .var-select {
+      min-height: 40px;
+      padding: 4px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .sentence-preview-text {
+      margin: 0;
+      font-size: 1.03rem;
+      color: var(--text);
+    }
+
+    .output-sticky {
+      position: sticky;
+      top: 104px;
+    }
+
+    @media (max-width: 1120px) {
+      .output-sticky {
+        position: static;
+      }
+    }
+
+    .draft-textarea {
+      width: 100%;
+      min-height: 280px;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: #fcfdfe;
+      font-size: 1.05rem;
+      line-height: 1.75;
+      resize: vertical;
+    }
+
+    .metrics-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 10px 0 16px;
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .action-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .table-section {
+      margin-top: 26px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      font-size: 0.98rem;
+    }
+
+    th,
+    td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-subtle);
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #151d28;
+      color: #ffffff;
+      padding: 14px 20px;
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 50;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div>
+        <h1 class="brand-title">행동특성 및 종합의견 문구 보조기</h1>
+        <p class="brand-sub">중학교 나이스(NEIS) 입력용 · 행동특성 30개 · 성격 특성 30개 · 상/중/하 버튼 선택 · 문장별 1~10번 변형</p>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn btn-accent" id="btnShareLink">🔗 공유 링크 복사</button>
+        <button type="button" class="btn" id="btnExportJson">💾 설정 파일(.json) 저장</button>
+        <label class="btn" for="importJsonInput">📂 설정 파일 불러오기</label>
+        <input type="file" id="importJsonInput" accept=".json,application/json" hidden />
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="privacy-banner" role="note">
+      🔒 개인정보 보호 안내: 학생 이름, 학번, 연락처, 주민등록번호 등 개인식별정보를 입력하거나 저장하지 마세요. 익명 슬롯(슬롯 01~30)만 사용하며 데이터는 이 브라우저(localStorage)에만 저장됩니다.
+    </div>
+
+    <section class="slot-bar" aria-label="익명 기록 슬롯 관리">
+      <div class="slot-controls">
+        <label for="slotSelect"><strong>기록 슬롯:</strong></label>
+        <select id="slotSelect" class="slot-select"></select>
+        <button type="button" class="btn btn-sm" id="btnCycleAll">↻ 선택 문장 변형 +1</button>
+        <button type="button" class="btn btn-sm" id="btnClearSlot">현재 슬롯 초기화</button>
+      </div>
+      <div class="status-pill" id="selectionSummary">슬롯 01 · 선택 0개 · 자동 저장됨</div>
+    </section>
+
+    <div class="main-grid">
+      <section class="panel" aria-label="특성 체크리스트 및 문장별 변형 선택">
+        <h2 class="panel-title">1. 특성 체크리스트 (상 · 중 · 하 버튼 선택)</h2>
+        <p class="panel-desc">체크박스 또는 <strong>상 · 중 · 하</strong> 버튼을 누르면 즉시 선택됩니다(선택된 수준 버튼을 다시 누르면 해제). 선택한 단어를 직접 반복하지 않고 문장에 녹여 표현하며, 길이는 <strong>상 &gt; 중 &gt; 하</strong>입니다.</p>
+
+        <div class="domain-tabs" role="tablist">
+          <button type="button" class="tab-btn active" id="tabBehavior" role="tab" aria-selected="true">
+            행동특성 30개
+          </button>
+          <button type="button" class="tab-btn" id="tabPersonality" role="tab" aria-selected="false">
+            성격 특성 30개
+          </button>
+        </div>
+
+        <div id="checklistContainer"></div>
+
+        <div class="selected-sentences-box">
+          <h3 class="category-title" style="margin-bottom: 8px;">문장별 개별 변형 번호(1~10) 직접 선택</h3>
+          <p class="panel-desc" style="margin-bottom: 14px;">각 문장 옆 드롭다운에서 <strong>1번~10번</strong> 변형 중 원하는 문장을 직접 고를 수 있습니다. 나이스 기재용 종결 어미(<code>~함.</code>, <code>~임.</code>, <code>~보임.</code>, <code>~이룸.</code>)가 적용됩니다.</p>
+          <div id="sentenceVariantList"></div>
+        </div>
+      </section>
+
+      <aside class="panel output-sticky" aria-label="나이스 입력용 초안 미리보기">
+        <h2 class="panel-title">2. 행동특성 및 종합의견 초안 (나이스용)</h2>
+        <p class="panel-desc">선택된 특성이 나이스 입력용 문장으로 조합됩니다. 필요시 직접 수정한 뒤 복사해 사용하세요.</p>
+
+        <textarea id="draftTextarea" class="draft-textarea" placeholder="왼쪽에서 행동특성 또는 성격 특성의 상·중·하 버튼을 누르면 나이스형 문장이 생성됩니다."></textarea>
+
+        <div class="metrics-row">
+          <span id="charCount">공백 포함 0자 / 공백 제외 0자</span>
+          <span id="byteCount">약 0 Byte</span>
+        </div>
+
+        <div class="action-grid">
+          <button type="button" class="btn btn-primary" id="btnCopyDraft">📋 초안 복사</button>
+          <button type="button" class="btn btn-accent" id="btnSaveToTable">📈 기록 표에 반영</button>
+          <button type="button" class="btn" id="btnDownloadCsv">⬇️ 표 CSV 다운로드</button>
+          <button type="button" class="btn" id="btnDownloadTxt">📄 초안 TXT 저장</button>
+        </div>
+      </aside>
+    </div>
+
+    <section class="panel table-section" aria-label="슬롯별 기록 요약 표">
+      <div class="category-header">
+        <div>
+          <h2 class="panel-title" style="margin-bottom: 2px;">3. 기록 결과 표 (익명 슬롯별 정리)</h2>
+          <p class="panel-desc" style="margin: 0;">‘기록 표에 반영’을 누르면 현재 슬롯의 선택 분포와 작성 문구가 정리되며 CSV 파일로 다운로드할 수 있습니다.</p>
+        </div>
+        <button type="button" class="btn btn-sm" id="btnDownloadCsvTop">📈 CSV 표 다운로드</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>슬롯</th>
+              <th>선택 항목 수</th>
+              <th>수준 분포(상/중/하)</th>
+              <th>글자 수</th>
+              <th>나이스용 초안</th>
+            </tr>
+          </thead>
+          <tbody id="recordsTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const STORAGE_KEY = "ms_haengteuk_neis_unique_v3";
+      const SLOT_COUNT = 30;
+
+      // 60개 항목 정의: 각 항목마다 고유한 상황·행동·성과 서술 소재를 부여하여 특성별 문구가 서로 다르게 생성되도록 설계
+      // 선택한 원단어(label) 자체는 문장에 직접 노출하지 않음
+      const TRAIT_SPECS = [
+        // 1. 행동특성 - 학습 및 탐구 태도 (1~10)
+        { id: "b01", domain: "behavior", category: "학습 및 탐구 태도", label: "주도적인", scene: "수업 주제 설정과 과제 진행", action: "방향을 먼저 잡고 실행을 이끄는 모습", detail: "모둠 과제의 분담부터 정리까지 스스로 앞장서며 학습 흐름을 만듦", midNote: "과제 흐름을 스스로 잡으며 진행함", lowNote: "안내를 받으며 차츰 참여 폭을 넓힘" },
+        { id: "b02", domain: "behavior", category: "학습 및 탐구 태도", label: "탐구적인", scene: "낯선 개념과 현상 관찰", action: "원인을 묻고 자료를 파고드는 자세", detail: "단편적인 답에 그치지 않고 근거를 확인하며 깊이 있게 파고듦", midNote: "궁금한 점을 질문하며 자료를 살핌", lowNote: "흥미로운 주제를 접할 때 호기심을 보임" },
+        { id: "b03", domain: "behavior", category: "학습 및 탐구 태도", label: "계획적인", scene: "탐구 일정과 과제 단계 설계", action: "순서를 세우고 시간을 안배하는 습관", detail: "마감 전에 여유를 두고 단계별 할 일을 나누어 차질 없이 마침", midNote: "할 일의 순서를 정해 과제를 처리함", lowNote: "일정표가 주어지면 맞춰 진행하려 애씀" },
+        { id: "b04", domain: "behavior", category: "학습 및 탐구 태도", label: "집중력이 뛰어난", scene: "수업 활동과 문제 풀이 시간", action: "주변 산만함 속에서도 몰입을 유지하는 힘", detail: "짧은 시간에도 핵심에 시선을 고정하고 흔들림 없이 과제를 풀어 냄", midNote: "수업 과제에 시선을 모으고 임함", lowNote: "조용한 분위기에서 집중 시간을 늘려 감" },
+        { id: "b05", domain: "behavior", category: "학습 및 탐구 태도", label: "꼼꼼한", scene: "결과물 검토와 조건 확인", action: "작은 누락과 오류를 걸러 내는 세심함", detail: "제출 전 기준과 수치를 다시 대조하며 완성도를 끌어올림", midNote: "세부 조건을 확인하며 과제를 점검함", lowNote: "확인 절차를 거치며 실수를 줄여 감" },
+        { id: "b06", domain: "behavior", category: "학습 및 탐구 태도", label: "끈기 있는", scene: "난이도 높은 과제와 난관 직면", action: "쉽게 물러서지 않고 끝까지 붙잡는 힘", detail: "풀이 과정에서 막히더라도 다른 방법을 시도하며 끝맺음을 해냄", midNote: "어려운 부분도 끝까지 시도해 봄", lowNote: "응원이 더해지면 과제를 이어 나감" },
+        { id: "b07", domain: "behavior", category: "학습 및 탐구 태도", label: "꾸준한", scene: "매일 이어지는 학습 과제", action: "기복 없이 리듬을 유지하는 성실함", detail: "단발성 열의가 아니라 학기 내내 일정한 걸음으로 과제를 누적함", midNote: "일상 과제를 빠짐없이 이어 감", lowNote: "규칙적인 안내 속에서 습관을 다져 감" },
+        { id: "b08", domain: "behavior", category: "학습 및 탐구 태도", label: "창의적인", scene: "산출물 구성과 아이디어 발상", action: "익숙한 틀을 벗어난 새로운 착상", detail: "관점의 전환과 색다른 표현으로 모둠 결과물에 신선함을 더함", midNote: "새로운 아이디어를 내어 활동에 반영함", lowNote: "자유로운 분위기에서 색다른 생각을 꺼냄" },
+        { id: "b09", domain: "behavior", category: "학습 및 탐구 태도", label: "논리적인", scene: "주장 펼치기와 설명 구성", action: "이유와 근거를 차근차근 연결하는 사고", detail: "전제와 결론의 연결 고리를 분명히 하여 듣는 이가 납득하도록 설명함", midNote: "근거를 들어 생각을 조리 있게 말함", lowNote: "핵심 이유를 짚어 설명하려 노력함" },
+        { id: "b10", domain: "behavior", category: "학습 및 탐구 태도", label: "비판적 사고력을 갖춘", scene: "정보 비교와 자료 검토", action: "타당성과 한계를 따져 보는 분별력", detail: "출처와 편향 가능성을 점검하며 무비판적인 수용을 경계함", midNote: "자료의 타당성을 한 번 더 따져 봄", lowNote: "질문을 통해 사실 여부를 확인해 봄" },
+
+        // 2. 행동특성 - 교우 관계 및 협업 (11~20)
+        { id: "b11", domain: "behavior", category: "교우 관계 및 협업", label: "경청하는", scene: "모둠 토의와 친구의 발언", action: "말을 끊지 않고 끝까지 귀 기울이는 태도", detail: "화자의 의도를 정확히 받아 적으며 대화의 품격을 높임", midNote: "친구의 말을 끝까지 들으려 노력함", lowNote: "차례를 지키며 상대의 말에 귀를 기울임" },
+        { id: "b12", domain: "behavior", category: "교우 관계 및 협업", label: "공감하는", scene: "급우의 감정과 처지 마주하기", action: "마음의 결을 함께 느끼는 반응", detail: "상대의 기쁨과 고충을 헤아려 적절한 말과 태도로 화답함", midNote: "친구의 기분을 헤아려 반응함", lowNote: "상대의 입장을 떠올리며 마음을 나눔" },
+        { id: "b13", domain: "behavior", category: "교우 관계 및 협업", label: "협력적인", scene: "공동 목표를 향한 팀 활동", action: "서로의 강점을 합쳐 결과를 만드는 호흡", detail: "내 몫과 남의 몫을 나누지 않고 함께 완성하는 즐거움을 이끌어 냄", midNote: "모둠원과 힘을 합쳐 과제를 마침", lowNote: "여럿이 하는 활동에 보조를 맞추려 함" },
+        { id: "b14", domain: "behavior", category: "교우 관계 및 협업", label: "조율하는", scene: "의견 충돌과 역할 배분 순간", action: "중간 지점을 찾아 합의를 이끌어 내는 역할", detail: "서로 다른 바람을 균형 있게 맞춰 갈등을 부드럽게 봉합함", midNote: "다른 의견을 모아 절충점을 찾음", lowNote: "다툼이 커지지 않도록 차분히 중재하려 함" },
+        { id: "b15", domain: "behavior", category: "교우 관계 및 협업", label: "배려하는", scene: "도움이 필요한 급우 살피기", action: "상대의 부담을 덜어 주는 세심한 손길", detail: "말하지 않아도 불편함을 눈치채고 먼저 손을 내밀어 함께함", midNote: "어려워하는 친구를 살피며 도움", lowNote: "작은 도움이라도 건네려 마음을 씀" },
+        { id: "b16", domain: "behavior", category: "교우 관계 및 협업", label: "포용적인", scene: "다양한 성향의 친구들과 어울림", action: "차이를 낯설어하지 않고 품는 너그러움", detail: "성격이나 배경이 달라도 벽을 두지 않고 자연스럽게 어울림", midNote: "다양한 친구들과 편견 없이 어울림", lowNote: "서로 다름을 인정하며 함께 지내려 함" },
+        { id: "b17", domain: "behavior", category: "교우 관계 및 협업", label: "솔선수범하는", scene: "공동 작업과 정리 현장", action: "말보다 먼저 몸을 움직여 본을 보이는 모습", detail: "망설이는 분위기 속에서 먼저 시작하여 주변의 참여를 끌어냄", midNote: "필요한 일에 먼저 나서서 움직임", lowNote: "선생님이나 친구의 권유에 바로 호응함" },
+        { id: "b18", domain: "behavior", category: "교우 관계 및 협업", label: "소통 능력이 뛰어난", scene: "의견 교환과 피드백 주고받기", action: "명확한 전달과 정확한 이해가 맞물린 대화", detail: "오해 없이 뜻을 전하고 상대의 요지를 짚어 대화를 원활히 이끔", midNote: "뜻을 분명히 전하며 대화에 참여함", lowNote: "간단한 말로도 자신의 뜻을 전하려 애씀" },
+        { id: "b19", domain: "behavior", category: "교우 관계 및 협업", label: "지지하는", scene: "발표와 도전하는 친구 옆", action: "용기를 북돋우고 힘을 실어 주는 반응", detail: "실수할까 주저하는 급우에게 따뜻한 호응으로 자신감을 불어넣음", midNote: "친구의 시도에 박수와 격려를 보냄", lowNote: "응원의 말로 친구를 거들어 줌" },
+        { id: "b20", domain: "behavior", category: "교우 관계 및 협업", label: "신뢰를 주는", scene: "약속 이행과 공동 과제", action: "믿고 맡길 수 있다는 확신을 주는 일관성", detail: "말한 바를 지키며 주변으로부터 든든한 동료로 평가받음", midNote: "맡은 약속을 지키며 믿음을 쌓음", lowNote: "작은 약속부터 지키려 노력하는 중임" },
+
+        // 3. 행동특성 - 학급 활동 및 생활 습관 (21~30)
+        { id: "b21", domain: "behavior", category: "학급 활동 및 생활 습관", label: "책임감 있는", scene: "학급 역할과 1인 1역 수행", action: "끝까지 완수하려는 묵직한 의무감", detail: "중간에 여건이 바뀌어도 맡은 소임을 끝까지 책임지고 마무리함", midNote: "자신의 역할을 끝까지 해내려 함", lowNote: "당번 활동을 잊지 않고 챙기려 애씀" },
+        { id: "b22", domain: "behavior", category: "학급 활동 및 생활 습관", label: "적극적인", scene: "학급 행사와 토의 참여", action: "주저하지 않고 뛰어드는 활기찬 참여", detail: "새로운 학급 활동이 열릴 때마다 망설임 없이 손발을 맞춤", midNote: "학급 활동에 능동적으로 참여함", lowNote: "관심 있는 활동에 한 걸음씩 다가감" },
+        { id: "b23", domain: "behavior", category: "학급 활동 및 생활 습관", label: "성실한", scene: "평상시 학교생활 전반", action: "기본기를 놓치지 않는 꾸준한 성실함", detail: "화려하지 않아도 매일의 과제와 생활 루틴을 빈틈없이 이어 감", midNote: "일상적인 학급 생활에 성실히 임함", lowNote: "기본 생활 습관을 차근차근 익혀 감" },
+        { id: "b24", domain: "behavior", category: "학급 활동 및 생활 습관", label: "실천적인", scene: "계획 수립 이후의 행동 단계", action: "생각을 실제 움직임으로 옮기는 실행력", detail: "좋은 의견에 그치지 않고 당장 할 수 있는 행동으로 구체화함", midNote: "정리한 내용을 행동으로 옮겨 봄", lowNote: "작은 실천부터 이어 가려 노력함" },
+        { id: "b25", domain: "behavior", category: "학급 활동 및 생활 습관", label: "유연한", scene: "일정 변경과 새 방식 도입", action: "변화에 경직되지 않고 적응하는 탄력성", detail: "갑작스러운 변동에도 당황하지 않고 새로운 흐름에 금방 녹아듦", midNote: "상황 변화에 비교적 유연하게 대처함", lowNote: "새로운 방식에도 점차 익숙해져 감" },
+        { id: "b26", domain: "behavior", category: "학급 활동 및 생활 습관", label: "모범적인", scene: "학급 규범과 공동체 생활", action: "다른 학생들에게 기준이 되는 바른 처신", detail: "말과 행동이 조화를 이루며 학급의 바람직한 본보기가 됨", midNote: "학급 생활에서 바른 모습을 보임", lowNote: "모범이 되려는 태도를 키워 가는 중임" },
+        { id: "b27", domain: "behavior", category: "학급 활동 및 생활 습관", label: "자발적인", scene: "지시가 없는 틈새 활동", action: "스스로 할 일을 찾아 나서는 주체성", detail: "누가 시키기 전에 교실 환경이나 모둠 과제의 빈틈을 찾아 채움", midNote: "스스로 필요한 일을 찾아 해냄", lowNote: "자발적 참여 횟수를 조금씩 늘려 감" },
+        { id: "b28", domain: "behavior", category: "학급 활동 및 생활 습관", label: "규칙을 준수하는", scene: "학급 약속과 학교 질서", action: "공동체 기준을 존중하고 지키는 태도", detail: "함께 정한 규칙을 스스로 지키며 질서 있는 교실 환경을 만듦", midNote: "학급과 학교의 규칙을 잘 지킴", lowNote: "규칙의 필요성을 이해하며 지켜 나감" },
+        { id: "b29", domain: "behavior", category: "학급 활동 및 생활 습관", label: "정리 정돈을 잘하는", scene: "자리와 공용 공간 관리", action: "주변을 단정하게 가꾸는 정돈 습관", detail: "수업 전후 책상과 교구함을 깔끔하게 정돈해 쾌적함을 유지함", midNote: "주변 물건과 자리를 깔끔히 정돈함", lowNote: "마무리 정리를 빠뜨리지 않으려 함" },
+        { id: "b30", domain: "behavior", category: "학급 활동 및 생활 습관", label: "시간을 엄수하는", scene: "수업 시작과 과제 기한", action: "정해진 시각을 정확히 지키는 시간 감각", detail: "종례·조회와 제출 기한을 철저히 지켜 학급 일정 운영을 돕", midNote: "약속한 시간과 기한을 잘 지킴", lowNote: "시간 약속을 지키려 미리 준비함" },
+
+        // 4. 성격 특성 - 긍정 및 정서적 안정 (1~10)
+        { id: "p01", domain: "personality", category: "긍정 및 정서적 안정", label: "긍정적인", scene: "어려운 과제를 앞둔 교실 분위기", action: "가능성 쪽으로 시선을 돌리는 밝은 태도", detail: "부정적 전망보다 해낼 수 있는 길을 먼저 찾으며 주변에 활기를 줌", midNote: "밝고 희망적인 시선으로 활동에 임함", lowNote: "긍정적인 마음을 가지려 노력하는 중임" },
+        { id: "p02", domain: "personality", category: "긍정 및 정서적 안정", label: "낙천적인", scene: "예상치 못한 시행착오 상황", action: "과도하게 움츠러들지 않는 낙관적 기질", detail: "실수에도 지나치게 낙담하지 않고 다음 기회를 밝게 바라봄", midNote: "어려운 일에도 쉽게 기죽지 않음", lowNote: "가벼운 마음으로 다시 도전하려 함" },
+        { id: "p03", domain: "personality", category: "긍정 및 정서적 안정", label: "차분한", scene: "분주하고 소란스러운 활동 시간", action: "흔들림 없이 마음을 가라앉히는 고요함", detail: "주위가 부산스러울 때도 자신의 페이스를 지키며 안정감을 줌", midNote: "차분한 태도로 수업과 활동에 참여함", lowNote: "마음을 가다듬으며 차분함을 익혀 감" },
+        { id: "p04", domain: "personality", category: "긍정 및 정서적 안정", label: "온화한", scene: "또래와의 대화와 갈등 상황", action: "부드럽고 너그러운 말씨와 표정", detail: "거친 말 대신 온건한 표현을 써서 주변 분위기를 부드럽게 만듦", midNote: "부드러운 말과 표정으로 친구를 대함", lowNote: "온화한 분위기를 만들려 애쓰는 중임" },
+        { id: "p05", domain: "personality", category: "긍정 및 정서적 안정", label: "사려 깊은", scene: "말을 건네고 결정을 내리는 과정", action: "상대의 마음과 맥락을 깊이 헤아리는 태도", detail: "한 마디를 내놓기 전 상대에게 미칠 영향을 신중히 헤아림", midNote: "상대의 입장을 깊이 생각해 봄", lowNote: "주변을 돌아보며 배려의 폭을 넓힘" },
+        { id: "p06", domain: "personality", category: "긍정 및 정서적 안정", label: "섬세한", scene: "미묘한 표정과 분위기 변화", action: "작은 신호까지 놓치지 않는 세심한 감수성", detail: "친구들의 미묘한 감정 기복이나 작업의 디테일을 세심히 포착함", midNote: "세세한 부분까지 눈여겨봄", lowNote: "작은 변화도 놓치지 않으려 함" },
+        { id: "p07", domain: "personality", category: "긍정 및 정서적 안정", label: "진지한", scene: "토의와 성찰 활동", action: "활동의 의미를 가볍게 넘기지 않는 무게감", detail: "장난기보다 진정성을 담아 질문하고 스스로를 돌아보는 태도를 보임", midNote: "주제에 진지하게 다가감", lowNote: "진지하게 임하려는 순간이 늘고 있음" },
+        { id: "p08", domain: "personality", category: "긍정 및 정서적 안정", label: "다정한", scene: "일상 속 교우 관계", action: "정감 어린 말과 따뜻한 살핌", detail: "친근하고 다정한 말투로 주변 급우들과 자연스럽게 정을 나눔", midNote: "다정하게 말을 건네며 어울림", lowNote: "따뜻한 말 한마디를 건네려 노력함" },
+        { id: "p09", domain: "personality", category: "긍정 및 정서적 안정", label: "여유로운", scene: "마감과 활동이 겹치는 순간", action: "조급함에 쫓기지 않는 마음의 호흡", detail: "서두르다 실수하기보다 호흡을 고르며 침착하게 순서를 밟아 나감", midNote: "여유를 가지고 과제를 진행함", lowNote: "조급함을 줄이려 노력하는 중임" },
+        { id: "p10", domain: "personality", category: "긍정 및 정서적 안정", label: "침착한", scene: "돌발 변수나 긴장되는 상황", action: "당황하지 않고 중심을 잡는 평정심", detail: "예기치 못한 문제 앞에서도 흥분하지 않고 상황을 차분히 파악함", midNote: "당황하지 않고 침착하게 대응함", lowNote: "긴장 속에서도 평정심을 찾으려 함" },
+
+        // 5. 성격 특성 - 외향 및 에너지 (11~20)
+        { id: "p11", domain: "personality", category: "외향 및 에너지", label: "명랑한", scene: "아침 조회와 교실 일상", action: "맑고 밝은 기운을 전하는 태도", detail: "환한 웃음과 명랑한 인사로 교실에 밝은 에너지를 불어넣음", midNote: "밝고 명랑한 모습으로 생활함", lowNote: "밝은 표정으로 인사하려 노력함" },
+        { id: "p12", domain: "personality", category: "외향 및 에너지", label: "쾌활한", scene: "모둠 활동과 체육·체험 시간", action: "거침없고 경쾌한 에너지", detail: "밝고 경쾌한 기운으로 함께하는 친구들의 긴장을 풀어 줌", midNote: "쾌활하게 활동에 참여함", lowNote: "활기찬 기운을 조금씩 키워 감" },
+        { id: "p13", domain: "personality", category: "외향 및 에너지", label: "사교적인", scene: "다양한 급우와의 교류", action: "누구와도 자연스럽게 말을 트는 대인 성향", detail: "모둠이 바뀌어도 낯가림 없이 다가가 대화의 물꼬를 틈", midNote: "여러 친구들과 두루 어울림", lowNote: "교우 관계를 넓혀 가는 단계에 있음" },
+        { id: "p14", domain: "personality", category: "외향 및 에너지", label: "열정적인", scene: "흥미를 느낀 탐구와 프로젝트", action: "높은 몰입도로 에너지를 쏟는 모습", detail: "관심 분야를 만나면 시간 가는 줄 모르고 열의를 쏟아 결과물을 냄", midNote: "관심 활동에 열의를 보임", lowNote: "흥미로운 과제에서 활기를 띰" },
+        { id: "p15", domain: "personality", category: "외향 및 에너지", label: "활달한", scene: "활동 중심 수업과 학급 행사", action: "생동감 넘치는 움직임과 반응", detail: "활달한 기질로 현장 분위기를 살리고 참여 열기를 끌어올림", midNote: "활달하게 움직이며 활동에 임함", lowNote: "적절한 선에서 활기를 드러냄" },
+        { id: "p16", domain: "personality", category: "외향 및 에너지", label: "유머러스한", scene: "분위기가 굳어지거나 긴장될 때", action: "재치 있는 표현으로 웃음을 만드는 센스", detail: "상황에 맞는 재치 있는 말로 교실에 웃음과 여유를 안겨 줌", midNote: "재치 있는 말로 분위기를 부드럽게 함", lowNote: "가벼운 농담으로 친근감을 표현함" },
+        { id: "p17", domain: "personality", category: "외향 및 에너지", label: "외향적인", scene: "사람들과 함께하는 대화와 활동", action: "함께 나누고 교류하며 힘을 얻는 성향", detail: "여럿이 의견을 주고받는 자리에서 에너지를 얻고 생각을 확장함", midNote: "사람들과 어울리며 활동함", lowNote: "친숙한 친구들과 활발히 대화함" },
+        { id: "p18", domain: "personality", category: "외향 및 에너지", label: "생기 있는", scene: "수업 반응과 발표 순간", action: "살아 있는 표정과 생동감", detail: "생기 넘치는 반응으로 발표와 토의 현장에 생동감을 더함", midNote: "생기 있는 태도로 수업에 참여함", lowNote: "표정이 한결 밝아지고 살아남" },
+        { id: "p19", domain: "personality", category: "외향 및 에너지", label: "적극적으로 표현하는", scene: "자신의 생각과 느낌 나누기", action: "망설이지 않고 말과 글로 드러내는 힘", detail: "속마음이나 의견을 분명한 말과 글로 표현해 소통을 돕", midNote: "자신의 생각을 솔직하게 표현함", lowNote: "자신의 뜻을 말로 옮기려 노력함" },
+        { id: "p20", domain: "personality", category: "외향 및 에너지", label: "친화력이 좋은", scene: "새로운 모둠과 전입·행사 자리", action: "금방 가까워지며 관계를 넓히는 힘", detail: "처음 만나는 친구와도 거리감을 좁히며 금방 친해지는 장점이 있음", midNote: "친구들과 금방 가까워지는 편임", lowNote: "친화력을 키워 가며 관계를 맺음" },
+
+        // 6. 성격 특성 - 자아 및 가치관 (21~30)
+        { id: "p21", domain: "personality", category: "자아 및 가치관", label: "자존감이 높은", scene: "자기 평가와 도전 과제", action: "스스로를 존중하며 강점과 한계를 인정하는 태도", detail: "자신의 가치를 긍정하면서도 부족한 점을 건강하게 받아들이며 성장함", midNote: "자신을 소중히 여기며 활동에 임함", lowNote: "스스로에 대한 믿음을 키워 가는 중임" },
+        { id: "p22", domain: "personality", category: "자아 및 가치관", label: "독립적인", scene: "의사 결정과 과제 수행", action: "남의 시선에 휘둘리지 않고 스스로 판단하는 힘", detail: "주변 분위기에 휩쓸리기보다 자기 기준을 세워 선택하고 책임짐", midNote: "스스로 판단해 결정하려 함", lowNote: "독립적인 판단력을 길러 가는 중임" },
+        { id: "p23", domain: "personality", category: "자아 및 가치관", label: "진취적인", scene: "새로운 도전과 발전 기회", action: "한 걸음 더 나아가려는 개척 의지", detail: "현실에 안주하지 않고 더 나은 방법을 찾아 과감히 도전함", midNote: "새로운 도전에 의욕을 보임", lowNote: "도전적인 태도를 조금씩 넓혀 감" },
+        { id: "p24", domain: "personality", category: "자아 및 가치관", label: "겸손한", scene: "칭찬과 좋은 결과를 얻었을 때", action: "자만하지 않고 배울 점을 찾는 낮춤", detail: "성과를 거두고도 주변의 도움과 배울 점을 먼저 살피는 성숙함을 보임", midNote: "스스로를 낮추며 배울 점을 찾음", lowNote: "겸손한 태도를 유지하려 애씀" },
+        { id: "p25", domain: "personality", category: "자아 및 가치관", label: "정직한", scene: "사실 확인과 과제 제출 과정", action: "꾸밈이나 거짓 없이 바르게 대하는 태도", detail: "불리한 상황에서도 사실을 숨기지 않고 정직하게 인정하고 대처함", midNote: "정직하고 바르게 행동하려 함", lowNote: "정직한 태도로 생활하려 노력함" },
+        { id: "p26", domain: "personality", category: "자아 및 가치관", label: "진실한", scene: "관계 맺기와 약속 이행", action: "진심을 담아 대하는 진정성", detail: "형식적인 반응이 아니라 진심을 담아 친구와 과제에 마주함", midNote: "진심을 담아 활동과 관계에 임함", lowNote: "진실한 마음을 전하려 노력하는 중임" },
+        { id: "p27", domain: "personality", category: "자아 및 가치관", label: "회복탄력성이 높은", scene: "실패 경험과 좌절 뒤의 회복", action: "다시 일어서서 균형을 되찾는 힘", detail: "결과가 기대에 못 미쳐도 빠르게 마음을 추스르고 다음 시도로 이어 감", midNote: "어려움을 겪은 뒤에도 다시 일어섬", lowNote: "실수에서 회복하는 힘을 키워 감" },
+        { id: "p28", domain: "personality", category: "자아 및 가치관", label: "개방적인", scene: "낯선 의견과 새로운 제안", action: "선입견 없이 받아들이는 열린 마음", detail: "자기 생각과 다른 관점도 열린 자세로 듣고 장점을 수용함", midNote: "새로운 의견에 열린 태도를 보임", lowNote: "낯선 생각도 차츰 받아들여 감" },
+        { id: "p29", domain: "personality", category: "자아 및 가치관", label: "신중한", scene: "선택과 발언 전 검토 순간", action: "섣부르지 않고 장단점을 따져 보는 자세", detail: "성급히 결정하기보다 충분한 검토를 거쳐 신중하게 움직임", midNote: "생각을 거른 뒤 신중히 행동함", lowNote: "신중하게 판단하려 노력하는 중임" },
+        { id: "p30", domain: "personality", category: "자아 및 가치관", label: "의연한", scene: "외부의 흔들림이나 평가 앞", action: "동요하지 않고 중심을 지키는 태도", detail: "주변의 시선이나 변수에도 흔들리지 않고 담담히 자기 길을 감", midNote: "주변 상황에 의연하게 대처함", lowNote: "의연한 자세를 점차 갖추어 감" }
+      ];
+
+      // 각 특성별로 상(10개), 중(10개), 하(10개) 변형 문장을 고유하게 생성 (길이: 상 > 중 > 하, 나이스용 종결 어미)
+      function buildTraitVariantBank(spec) {
+        const high = [
+          `${spec.scene}에서 ${spec.action}이 뚜렷하게 드러나며, ${spec.detail}.`,
+          `${spec.detail}뿐 아니라 ${spec.scene}마다 ${spec.action}을 발휘하여 모둠의 완성도를 높이는 데 크게 기여함.`,
+          `${spec.scene}의 여러 국면에서 ${spec.action}이 일관되게 나타나며, ${spec.detail}.`,
+          `교실 활동 전반에서 ${spec.action}을 바탕으로 ${spec.detail}으로써 주변 급우들에게 좋은 기준을 제시함.`,
+          `${spec.scene}에 임할 때마다 ${spec.action}이 돋보이며, ${spec.detail}하여 공동체 성장에 힘을 보탬.`,
+          `${spec.detail}는 모습에서 ${spec.action}이 확연히 느껴지며, 학급 활동의 흐름을 한층 안정적으로 이끔.`,
+          `${spec.scene}과 연계된 과제에서도 ${spec.action}을 놓치지 않고 발휘하며, ${spec.detail}.`,
+          `학기 내내 ${spec.scene}을 대하는 태도에서 ${spec.action}이 확인되며, ${spec.detail}는 역량을 보임.`,
+          `${spec.action}을 토대로 ${spec.scene}을 이끌어 가며, ${spec.detail}하여 학급에 긍정적인 파급력을 줌.`,
+          `${spec.scene} 속에서 ${spec.action}이 자연스럽게 녹아 있어 ${spec.detail}는 성숙한 태도를 보임.`
+        ];
+
+        const mid = [
+          `${spec.scene}에서 ${spec.midNote}.`,
+          `${spec.action}을 바탕으로 ${spec.midNote}.`,
+          `${spec.scene}에 참여할 때 ${spec.midNote}.`,
+          `교실 활동 중 ${spec.midNote}.`,
+          `${spec.scene}과 관련된 상황에서 ${spec.midNote}.`,
+          `일상적인 과제에서도 ${spec.midNote}.`,
+          `${spec.scene}을 마주할 때 ${spec.midNote}.`,
+          `학급 활동 과정 전반에서 ${spec.midNote}.`,
+          `또래와 함께하는 자리에서 ${spec.midNote}.`,
+          `수업 및 생활 장면에서 ${spec.midNote}.`
+        ];
+
+        const low = [
+          `${spec.scene}에서 ${spec.lowNote}.`,
+          `${spec.lowNote}.`,
+          `교실 활동 중 ${spec.lowNote}.`,
+          `${spec.scene}에 임하며 ${spec.lowNote}.`,
+          `일상 생활 속에서 ${spec.lowNote}.`,
+          `차분한 안내 속에서 ${spec.lowNote}.`,
+          `학급 활동에 참여하며 ${spec.lowNote}.`,
+          `경험을 쌓아 가며 ${spec.lowNote}.`,
+          `수업 시간에 ${spec.lowNote}.`,
+          `주변과 어울리며 ${spec.lowNote}.`
+        ];
+
+        return { 상: high, 중: mid, 하: low };
+      }
+
+      const TRAITS_WITH_BANK = TRAIT_SPECS.map((spec) => ({
+        ...spec,
+        bank: buildTraitVariantBank(spec)
+      }));
+
+      const TRAIT_GROUPS = [
+        { domain: "behavior", category: "학습 및 탐구 태도" },
+        { domain: "behavior", category: "교우 관계 및 협업" },
+        { domain: "behavior", category: "학급 활동 및 생활 습관" },
+        { domain: "personality", category: "긍정 및 정서적 안정" },
+        { domain: "personality", category: "외향 및 에너지" },
+        { domain: "personality", category: "자아 및 가치관" }
+      ].map((g) => ({
+        ...g,
+        items: TRAITS_WITH_BANK.filter((t) => t.domain === g.domain && t.category === g.category)
+      }));
+
+      function createDefaultSlot(index) {
+        return {
+          slotId: `slot_${String(index + 1).padStart(2, "0")}`,
+          slotLabel: `슬롯 ${String(index + 1).padStart(2, "0")}`,
+          selections: {},
+          customDraft: "",
+          savedSummary: null
+        };
+      }
+
+      function createDefaultState() {
+        const slots = {};
+        for (let i = 0; i < SLOT_COUNT; i++) {
+          const s = createDefaultSlot(i);
+          slots[s.slotId] = s;
+        }
+        return {
+          activeSlotId: "slot_01",
+          activeDomain: "behavior",
+          slots
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return createDefaultState();
+          const parsed = JSON.parse(raw);
+          const base = createDefaultState();
+          base.activeSlotId = parsed.activeSlotId && base.slots[parsed.activeSlotId] ? parsed.activeSlotId : "slot_01";
+          base.activeDomain = parsed.activeDomain === "personality" ? "personality" : "behavior";
+          if (parsed.slots && typeof parsed.slots === "object") {
+            Object.keys(base.slots).forEach((key) => {
+              if (parsed.slots[key]) {
+                base.slots[key] = {
+                  ...base.slots[key],
+                  ...parsed.slots[key],
+                  selections: parsed.slots[key].selections || {}
+                };
+              }
+            });
+          }
+          return base;
+        } catch (_err) {
+          return createDefaultState();
+        }
+      }
+
+      let state = loadState();
+      let isManualDraftEdit = false;
+
+      const els = {
+        slotSelect: document.getElementById("slotSelect"),
+        selectionSummary: document.getElementById("selectionSummary"),
+        tabBehavior: document.getElementById("tabBehavior"),
+        tabPersonality: document.getElementById("tabPersonality"),
+        checklistContainer: document.getElementById("checklistContainer"),
+        sentenceVariantList: document.getElementById("sentenceVariantList"),
+        draftTextarea: document.getElementById("draftTextarea"),
+        charCount: document.getElementById("charCount"),
+        byteCount: document.getElementById("byteCount"),
+        recordsTableBody: document.getElementById("recordsTableBody"),
+        btnCopyDraft: document.getElementById("btnCopyDraft"),
+        btnSaveToTable: document.getElementById("btnSaveToTable"),
+        btnDownloadCsv: document.getElementById("btnDownloadCsv"),
+        btnDownloadCsvTop: document.getElementById("btnDownloadCsvTop"),
+        btnDownloadTxt: document.getElementById("btnDownloadTxt"),
+        btnCycleAll: document.getElementById("btnCycleAll"),
+        btnClearSlot: document.getElementById("btnClearSlot"),
+        btnShareLink: document.getElementById("btnShareLink"),
+        btnExportJson: document.getElementById("btnExportJson"),
+        importJsonInput: document.getElementById("importJsonInput"),
+        toast: document.getElementById("toast")
+      };
+
+      function showToast(msg) {
+        els.toast.textContent = msg;
+        els.toast.classList.add("show");
+        window.clearTimeout(showToast._timer);
+        showToast._timer = window.setTimeout(() => {
+          els.toast.classList.remove("show");
+        }, 2200);
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (_err) {
+          showToast("브라우저 저장 공간이 부족합니다.");
+        }
+      }
+
+      function getCurrentSlot() {
+        return state.slots[state.activeSlotId];
+      }
+
+      function getSlotNumericIndex(slotId) {
+        const num = parseInt(String(slotId).replace(/\D+/g, ""), 10);
+        return Number.isNaN(num) ? 1 : num;
+      }
+
+      // 같은 수준을 선택하더라도 슬롯 번호와 항목 순서에 따라 서로 다른 초기 변형 번호(1~10)가 배정되도록 순환
+      function defaultVariantFor(slotId, traitId, level) {
+        const slotNum = getSlotNumericIndex(slotId);
+        const traitIdx = TRAITS_WITH_BANK.findIndex((t) => t.id === traitId);
+        const levelOffset = level === "상" ? 1 : level === "중" ? 4 : 7;
+        return (((slotNum * 3 + Math.max(0, traitIdx) + levelOffset - 1) % 10) + 1);
+      }
+
+      function renderSentence(trait, level, variantNum) {
+        const safeLevel = trait.bank[level] ? level : "중";
+        const safeVariant = Math.min(10, Math.max(1, Number(variantNum) || 1));
+        return trait.bank[safeLevel][safeVariant - 1];
+      }
+
+      function buildComposedDraft(slot) {
+        const selectedEntries = Object.entries(slot.selections || {});
+        if (selectedEntries.length === 0) return "";
+        const sentences = [];
+        selectedEntries.forEach(([traitId, cfg]) => {
+          const trait = TRAITS_WITH_BANK.find((t) => t.id === traitId);
+          if (!trait) return;
+          sentences.push(renderSentence(trait, cfg.level || "중", cfg.variant || 1));
+        });
+        return sentences.join(" ");
+      }
+
+      function updateMetrics(text) {
+        const withSpace = text.length;
+        const withoutSpace = text.replace(/\s+/g, "").length;
+        const utf8Bytes = new TextEncoder().encode(text).length;
+        els.charCount.textContent = `공백 포함 ${withSpace}자 / 공백 제외 ${withoutSpace}자`;
+        els.byteCount.textContent = `약 ${utf8Bytes} Byte`;
+      }
+
+      function renderSlotSelect() {
+        els.slotSelect.innerHTML = "";
+        Object.values(state.slots).forEach((slot) => {
+          const opt = document.createElement("option");
+          opt.value = slot.slotId;
+          const count = Object.keys(slot.selections || {}).length;
+          opt.textContent = `${slot.slotLabel} (선택 ${count}개)`;
+          if (slot.slotId === state.activeSlotId) opt.selected = true;
+          els.slotSelect.appendChild(opt);
+        });
+      }
+
+      function renderTabs() {
+        const isBehavior = state.activeDomain === "behavior";
+        els.tabBehavior.classList.toggle("active", isBehavior);
+        els.tabBehavior.setAttribute("aria-selected", String(isBehavior));
+        els.tabPersonality.classList.toggle("active", !isBehavior);
+        els.tabPersonality.setAttribute("aria-selected", String(!isBehavior));
+      }
+
+      function setTraitLevel(traitId, level) {
+        const slot = getCurrentSlot();
+        const existing = slot.selections[traitId];
+        if (existing && existing.level === level) {
+          delete slot.selections[traitId];
+        } else {
+          slot.selections[traitId] = {
+            level,
+            variant: defaultVariantFor(slot.slotId, traitId, level)
+          };
+        }
+        isManualDraftEdit = false;
+        slot.customDraft = "";
+        saveState();
+        renderAll();
+      }
+
+      function renderChecklist() {
+        const slot = getCurrentSlot();
+        const groups = TRAIT_GROUPS.filter((g) => g.domain === state.activeDomain);
+        els.checklistContainer.innerHTML = "";
+
+        groups.forEach((group) => {
+          const block = document.createElement("section");
+          block.className = "category-block";
+
+          const header = document.createElement("div");
+          header.className = "category-header";
+          const h3 = document.createElement("h3");
+          h3.className = "category-title";
+          h3.textContent = group.category;
+          header.appendChild(h3);
+          block.appendChild(header);
+
+          const grid = document.createElement("div");
+          grid.className = "trait-grid";
+
+          group.items.forEach((item) => {
+            const sel = slot.selections[item.id];
+            const isChecked = Boolean(sel);
+            const card = document.createElement("div");
+            card.className = `trait-card${isChecked ? " checked" : ""}`;
+
+            const labelEl = document.createElement("label");
+            labelEl.className = "trait-check-label";
+
+            const checkbox = document.createElement("input");
+            checkbox.type = "checkbox";
+            checkbox.checked = isChecked;
+            checkbox.setAttribute("aria-label", `${item.label} 선택`);
+            checkbox.addEventListener("change", () => {
+              if (checkbox.checked) {
+                const defaultLevel = "중";
+                slot.selections[item.id] = {
+                  level: defaultLevel,
+                  variant: defaultVariantFor(slot.slotId, item.id, defaultLevel)
+                };
+              } else {
+                delete slot.selections[item.id];
+              }
+              isManualDraftEdit = false;
+              slot.customDraft = "";
+              saveState();
+              renderAll();
+            });
+
+            const textSpan = document.createElement("span");
+            textSpan.textContent = item.label;
+
+            labelEl.appendChild(checkbox);
+            labelEl.appendChild(textSpan);
+
+            const btnGroup = document.createElement("div");
+            btnGroup.className = "level-btn-group";
+            btnGroup.setAttribute("role", "group");
+            btnGroup.setAttribute("aria-label", `${item.label} 수준 버튼`);
+
+            [
+              { lvl: "상", activeClass: "active-high" },
+              { lvl: "중", activeClass: "active-mid" },
+              { lvl: "하", activeClass: "active-low" }
+            ].forEach(({ lvl, activeClass }) => {
+              const btn = document.createElement("button");
+              btn.type = "button";
+              btn.className = "lvl-btn";
+              btn.textContent = lvl;
+              const isActive = sel && sel.level === lvl;
+              if (isActive) {
+                btn.classList.add(activeClass);
+              }
+              btn.setAttribute("aria-pressed", String(Boolean(isActive)));
+              btn.addEventListener("click", () => setTraitLevel(item.id, lvl));
+              btnGroup.appendChild(btn);
+            });
+
+            card.appendChild(labelEl);
+            card.appendChild(btnGroup);
+            grid.appendChild(card);
+          });
+
+          block.appendChild(grid);
+          els.checklistContainer.appendChild(block);
+        });
+      }
+
+      function renderSentenceVariantControls() {
+        const slot = getCurrentSlot();
+        const entries = Object.entries(slot.selections || {});
+        els.sentenceVariantList.innerHTML = "";
+
+        if (entries.length === 0) {
+          const empty = document.createElement("p");
+          empty.className = "panel-desc";
+          empty.textContent = "선택된 특성이 없습니다. 위 체크리스트에서 상·중·하 버튼을 눌러 항목을 선택해 주세요.";
+          els.sentenceVariantList.appendChild(empty);
+          return;
+        }
+
+        entries.forEach(([traitId, cfg], index) => {
+          const trait = TRAITS_WITH_BANK.find((t) => t.id === traitId);
+          if (!trait) return;
+
+          const row = document.createElement("div");
+          row.className = "sentence-row";
+
+          const top = document.createElement("div");
+          top.className = "sentence-row-top";
+
+          const meta = document.createElement("div");
+          meta.className = "sentence-meta";
+          meta.textContent = `문장 ${index + 1} · ${trait.label} (수준: ${cfg.level})`;
+
+          const controls = document.createElement("div");
+          controls.className = "sentence-controls";
+
+          const varLabel = document.createElement("label");
+          varLabel.textContent = "변형 번호:";
+          varLabel.style.fontWeight = "700";
+          varLabel.style.fontSize = "0.94rem";
+
+          const varSelect = document.createElement("select");
+          varSelect.className = "var-select";
+          varSelect.setAttribute("aria-label", `${trait.label} 문장 변형 번호 1~10`);
+
+          for (let n = 1; n <= 10; n++) {
+            const opt = document.createElement("option");
+            opt.value = String(n);
+            opt.textContent = `${n}번`;
+            if (Number(cfg.variant) === n) opt.selected = true;
+            varSelect.appendChild(opt);
+          }
+
+          varSelect.addEventListener("change", () => {
+            slot.selections[traitId].variant = Number(varSelect.value);
+            isManualDraftEdit = false;
+            slot.customDraft = "";
+            saveState();
+            renderAll();
+          });
+
+          controls.appendChild(varLabel);
+          controls.appendChild(varSelect);
+
+          top.appendChild(meta);
+          top.appendChild(controls);
+
+          const preview = document.createElement("p");
+          preview.className = "sentence-preview-text";
+          preview.textContent = renderSentence(trait, cfg.level, cfg.variant);
+
+          row.appendChild(top);
+          row.appendChild(preview);
+          els.sentenceVariantList.appendChild(row);
+        });
+      }
+
+      function renderDraftPanel() {
+        const slot = getCurrentSlot();
+        const composed = buildComposedDraft(slot);
+        const textToShow = isManualDraftEdit && slot.customDraft ? slot.customDraft : composed;
+        els.draftTextarea.value = textToShow;
+        updateMetrics(textToShow);
+
+        const entries = Object.values(slot.selections || {});
+        const hCount = entries.filter((e) => e.level === "상").length;
+        const mCount = entries.filter((e) => e.level === "중").length;
+        const lCount = entries.filter((e) => e.level === "하").length;
+        els.selectionSummary.textContent =
+          `${slot.slotLabel} · 선택 ${entries.length}개 (상 ${hCount} / 중 ${mCount} / 하 ${lCount}) · 저장됨`;
+      }
+
+      function renderRecordsTable() {
+        els.recordsTableBody.innerHTML = "";
+        Object.values(state.slots).forEach((slot) => {
+          const entries = Object.values(slot.selections || {});
+          const hCount = entries.filter((e) => e.level === "상").length;
+          const mCount = entries.filter((e) => e.level === "중").length;
+          const lCount = entries.filter((e) => e.level === "하").length;
+          const draftText = slot.savedSummary ? slot.savedSummary.draft : (slot.customDraft || buildComposedDraft(slot));
+
+          const tr = document.createElement("tr");
+          const tdSlot = document.createElement("td");
+          tdSlot.textContent = slot.slotLabel;
+
+          const tdCount = document.createElement("td");
+          tdCount.textContent = `${entries.length}개`;
+
+          const tdDist = document.createElement("td");
+          tdDist.textContent = `상 ${hCount} · 중 ${mCount} · 하 ${lCount}`;
+
+          const tdLen = document.createElement("td");
+          tdLen.textContent = `${draftText.length}자`;
+
+          const tdDraft = document.createElement("td");
+          tdDraft.textContent = draftText || "미작성";
+
+          tr.appendChild(tdSlot);
+          tr.appendChild(tdCount);
+          tr.appendChild(tdDist);
+          tr.appendChild(tdLen);
+          tr.appendChild(tdDraft);
+          els.recordsTableBody.appendChild(tr);
+        });
+      }
+
+      function renderAll() {
+        renderSlotSelect();
+        renderTabs();
+        renderChecklist();
+        renderSentenceVariantControls();
+        renderDraftPanel();
+        renderRecordsTable();
+      }
+
+      function escapeCsvCell(val) {
+        const str = String(val ?? "");
+        const safe = /^[=+\-@\t\r]/.test(str) ? `'${str}` : str;
+        return `"${safe.replace(/"/g, '""')}"`;
+      }
+
+      function downloadCsv() {
+        const rows = [["슬롯", "선택_항목_수", "상_개수", "중_개수", "하_개수", "글자_수", "나이스_행동특성_및_종합의견"]];
+        Object.values(state.slots).forEach((slot) => {
+          const entries = Object.values(slot.selections || {});
+          const hCount = entries.filter((e) => e.level === "상").length;
+          const mCount = entries.filter((e) => e.level === "중").length;
+          const lCount = entries.filter((e) => e.level === "하").length;
+          const draftText = slot.savedSummary ? slot.savedSummary.draft : (slot.customDraft || buildComposedDraft(slot));
+          rows.push([slot.slotLabel, entries.length, hCount, mCount, lCount, draftText.length, draftText]);
+        });
+        const csvContent = "\uFEFF" + rows.map((r) => r.map(escapeCsvCell).join(",")).join("\n");
+        const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "나이스_행동특성_및_종합의견_기록표.csv";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast("CSV 표 파일을 내려받았습니다.");
+      }
+
+      function downloadTxt() {
+        const slot = getCurrentSlot();
+        const text = els.draftTextarea.value || "";
+        const blob = new Blob([text], { type: "text/plain;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `${slot.slotId}_나이스_행동특성_초안.txt`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast("TXT 초안 파일을 내려받았습니다.");
+      }
+
+      function exportJsonBackup() {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "행동특성_보조기_백업.json";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast("설정 백업(.json)을 저장했습니다.");
+      }
+
+      function copyShareLink() {
+        const url = window.location.href;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url)
+            .then(() => showToast("현재 앱 링크를 복사했습니다."))
+            .catch(() => showToast("주소창의 링크를 직접 복사해 주세요."));
+        } else {
+          showToast("주소창의 링크를 직접 복사해 주세요.");
+        }
+      }
+
+      els.slotSelect.addEventListener("change", () => {
+        state.activeSlotId = els.slotSelect.value;
+        isManualDraftEdit = false;
+        saveState();
+        renderAll();
+      });
+
+      els.tabBehavior.addEventListener("click", () => {
+        state.activeDomain = "behavior";
+        saveState();
+        renderTabs();
+        renderChecklist();
+      });
+
+      els.tabPersonality.addEventListener("click", () => {
+        state.activeDomain = "personality";
+        saveState();
+        renderTabs();
+        renderChecklist();
+      });
+
+      els.btnCycleAll.addEventListener("click", () => {
+        const slot = getCurrentSlot();
+        const keys = Object.keys(slot.selections || {});
+        if (keys.length === 0) {
+          showToast("먼저 특성을 하나 이상 선택해 주세요.");
+          return;
+        }
+        keys.forEach((k) => {
+          const cur = Number(slot.selections[k].variant) || 1;
+          slot.selections[k].variant = cur >= 10 ? 1 : cur + 1;
+        });
+        isManualDraftEdit = false;
+        slot.customDraft = "";
+        saveState();
+        renderAll();
+        showToast("선택된 문장의 변형 번호를 다음 번호로 순환했습니다.");
+      });
+
+      els.btnClearSlot.addEventListener("click", () => {
+        const idx = getSlotNumericIndex(state.activeSlotId) - 1;
+        state.slots[state.activeSlotId] = createDefaultSlot(idx);
+        isManualDraftEdit = false;
+        saveState();
+        renderAll();
+        showToast("현재 슬롯을 초기화했습니다.");
+      });
+
+      els.draftTextarea.addEventListener("input", () => {
+        const slot = getCurrentSlot();
+        isManualDraftEdit = true;
+        slot.customDraft = els.draftTextarea.value;
+        updateMetrics(slot.customDraft);
+        saveState();
+      });
+
+      els.btnCopyDraft.addEventListener("click", () => {
+        const text = els.draftTextarea.value;
+        if (!text.trim()) {
+          showToast("복사할 문장이 없습니다.");
+          return;
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text)
+            .then(() => showToast("나이스용 초안을 클립보드에 복사했습니다."))
+            .catch(() => showToast("텍스트 영역을 선택해 복사해 주세요."));
+        } else {
+          showToast("텍스트 영역을 선택해 복사해 주세요.");
+        }
+      });
+
+      els.btnSaveToTable.addEventListener("click", () => {
+        const slot = getCurrentSlot();
+        const text = els.draftTextarea.value.trim();
+        slot.savedSummary = {
+          draft: text,
+          updatedAt: new Date().toISOString()
+        };
+        saveState();
+        renderRecordsTable();
+        showToast(`${slot.slotLabel} 내용이 기록 표에 반영되었습니다.`);
+      });
+
+      els.btnDownloadCsv.addEventListener("click", downloadCsv);
+      els.btnDownloadCsvTop.addEventListener("click", downloadCsv);
+      els.btnDownloadTxt.addEventListener("click", downloadTxt);
+      els.btnExportJson.addEventListener("click", exportJsonBackup);
+      els.btnShareLink.addEventListener("click", copyShareLink);
+
+      els.importJsonInput.addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const imported = JSON.parse(String(reader.result || "{}"));
+            if (imported && imported.slots && typeof imported.slots === "object") {
+              const fresh = createDefaultState();
+              Object.keys(fresh.slots).forEach((k) => {
+                if (imported.slots[k]) {
+                  fresh.slots[k] = {
+                    ...fresh.slots[k],
+                    ...imported.slots[k],
+                    selections: imported.slots[k].selections || {}
+                  };
+                }
+              });
+              if (imported.activeSlotId && fresh.slots[imported.activeSlotId]) {
+                fresh.activeSlotId = imported.activeSlotId;
+              }
+              state = fresh;
+              isManualDraftEdit = false;
+              saveState();
+              renderAll();
+              showToast("백업 파일을 불러왔습니다.");
+            } else {
+              showToast("올바른 백업 JSON 형식이 아닙니다.");
+            }
+          } catch (_err) {
+            showToast("파일을 읽는 중 오류가 발생했습니다.");
+          }
+          els.importJsonInput.value = "";
+        };
+        reader.readAsText(file, "utf-8");
+      });
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
